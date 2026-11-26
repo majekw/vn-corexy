@@ -28,7 +28,7 @@ printed_t8_clamps=true; // [false:no, true:yes]
 bed_coupler=1; // [0:permanent mount, 1:Oldham couplings]
 
 /* [render printable parts] */
-render_parts=1; // [1:T-nut M5, 2: Joint 1x1, 3: Joint 2x2, 4: PSU mounts, 5: Power socket mount, 6: Control board mounts, 7: T8 clamp, 8: T8 spacer, 9: T8 side mount, 10: T8 rear mount, 11: Front joint, 12: Z pulley support, 13: Z motor mount, 14: Cable tie mount, 15: Z pulley helper for adjusting, 16: Front Z wheel mount, 17: Rear Z wheel mount, 18: Front bed frame joint and bed support, 19: Back bed support, 20: Side bed frame to T8 mount, 21: Back bed frame to T8 mount, 22: Z endstop mount, 23: Z endstop trigger, 24: MGN12 positioning tool, 25: X motor mount base, 26: X motor mount top, 27: Y motor mount base, 28: Y motor mount top, 29: Front pulley support left down, 30: Front pulley support right down, 31: Pulley spacer 1mm, 32: Pulley spacer 2mm, 33: Front pulley support left up, 34: Front pulley support right up, 35: Oldham T8, 36: Oldham middle, 37: Oldham top sides, 38: Oldham top back, 39: Left gantry joint for CF tube, 40: Left top of gantry joint for CF tube, 41: Right gantry joint for CF tube, 42: Right top of gantry joint for CF tube, 43: MGN9 on CF positioning tool, 44: X/Y endstop trigger, 45: Y motor pulley spacer, 46: Y endstop mount, 47: CF tube M3 nut jig, 48: Extruder carriage for MGN9, 49: V6 hotend shroud, 50: Hotend blower spacer, 51: Belt lock, 52: FFC cable stopper, 53: V6 clamp, 54: Hotend mount, 55: Nema14 mount to carriage, 56: Rear carriage cable clamp, 57: FPC mount to frame, 58: TH35 mount, 59: Step down mount, 60: MOS mount, 61: Relay mount, 62: Probe mount, 63: Part cooling 1, 64: Part cooling 2, 65: Side slot front, 66: Side slot middle, 67: Side slot rear, 68: Side slot rear PS, 69: MGN7 support, 70: front MGN7 to bed connector, 71: back MGN7 to bed connector ]
+render_parts=1; // [1:T-nut M5, 2: Joint 1x1, 3: Joint 2x2, 4: PSU mounts, 5: Power socket mount, 6: Control board mounts, 7: T8 clamp, 8: T8 spacer, 9: T8 side mount, 10: T8 rear mount, 11: Front joint, 12: Z pulley support, 13: Z motor mount, 14: Cable tie mount, 15: Z pulley helper for adjusting, 16: Front Z wheel mount, 17: Rear Z wheel mount, 18: Front bed frame joint and bed support, 19: Back bed support, 20: Side bed frame to T8 mount, 21: Back bed frame to T8 mount, 22: Z endstop mount, 23: Z endstop trigger, 24: MGN12 positioning tool, 25: X motor mount base, 26: X motor mount top, 27: Y motor mount base, 28: Y motor mount top, 29: Front pulley support left down, 30: Front pulley support right down, 31: Pulley spacer 1mm, 32: Pulley spacer 2mm, 33: Front pulley support left up, 34: Front pulley support right up, 35: Oldham T8, 36: Oldham middle, 37: Oldham top sides, 38: Oldham top back, 39: Left gantry joint for CF tube, 40: Left top of gantry joint for CF tube, 41: Right gantry joint for CF tube, 42: Right top of gantry joint for CF tube, 43: MGN9 on CF positioning tool, 44: X/Y endstop trigger, 45: Y motor pulley spacer, 46: Y endstop mount, 47: CF tube M3 nut jig, 48: Extruder carriage for MGN9, 49: V6 hotend shroud, 50: Hotend blower spacer, 51: Belt lock, 52: FFC cable stopper, 53: V6 clamp, 54: Hotend mount, 55: Nema14 mount to carriage, 56: Rear carriage cable clamp, 57: FPC mount to frame, 58: TH35 mount, 59: Step down mount, 60: MOS mount, 61: Relay mount, 62: Probe mount, 63: Part cooling 1, 64: Part cooling 2, 65: Side slot front, 66: Side slot middle, 67: Side slot rear, 68: Side slot rear PS, 69: MGN7 support, 70: front MGN7 to bed connector, 71: back MGN7 to bed connector, 72: Camera mount ]
 
 /* [tweaks/hacks] */
 
@@ -159,6 +159,7 @@ joint_space=joint_screw_len-joint_extr_depth+joint_screw_head_h+joint_screw_head
 t8_frame_dist=2.5; // distance from frame to start of T8 screw
 t8_bb_offset=1.5; // space from start of T8 to ball bearing
 m5_hole=4.75; // hole for direct M5 screw without tapping
+m4_hole=3.75; // hole for direct M4 screw without tapping
 m3_hole=2.75; // hole for direct M3 screw without tapping
 m2p5_hole=2.25; // hole for direct M2.5 screw without tapping
 m2_hole=1.75; // hole for direct M2 screw without tapping
@@ -217,6 +218,7 @@ VWHEEL = VWHEEL_L;
 // blower - Pengda other type
 IF4020 = ["IF4020", "Blower IdeaFormer 4020", 40, 40, 19.3, 27.5, M3_cap_screw, 22, [21.5, 20], 3.1, [[37.7,2.60],[2.60,37.8],[37.7,37.8]], 29.3, 17,  1.4, 1.2, 1.15, 12.9];
 PE4020BB = ["PE4020BB", "Blower Pengda Technology 4020 - BB", 40, 40, 19.3, 27.5, M3_cap_screw, 22, [21.5, 20], 3.1, [[37.7,2.60],[2.60,37.8],[37.7,37.8]], 29.3, 17,  1.6, 1.4, 1.5, 12.9];
+fan50x12 = [50, 12, 48, 20, M4_dome_screw, 25, 10,100, 7, 0,   undef];
 hotend_blower=IF4020;
 cooling_blower=PE4020BB;
 // TH35 rail
@@ -231,6 +233,9 @@ TH35_75_T1_20_2HOLES=[1.2, 7.5, 5, 6, 64];
 TH35_75_T1_0_SL6_5x15x25=[1.0, 7.5, 6.5, 15, 25];
 TH35_TYPE = TH35_75_T1_20_2HOLES;
 //TH35_TYPE = TH35_75_T1_0_SL6_5x15x25;
+
+// Camera mount angle
+camera_angle=50; // [0:1:90]
 
 /*
 // whole printer animation
@@ -636,6 +641,9 @@ module frame(){
 
   // printed joints
   if (printed_corners) printed_joints();
+
+  // camera mount
+  translate([base_w/2,0,base_h]) camera_mount();
 }
 module fcc_cable(length, height, dxy){
   thick=0.1;
@@ -2543,7 +2551,7 @@ module gantry_joint_r_cf_top(){
 
   box_h2=13+2+8;
   ffc_dy=49+3;
-  ffc_fin_len=20+50;
+  ffc_fin_len=20+50+70;
 
   color(pp_color2) difference(){
     union(){
@@ -2557,13 +2565,13 @@ module gantry_joint_r_cf_top(){
           if (ffc_loop_type==0) {
             // FFC cable holder
             translate([-20-ffc_fin_len,ffc_dy,fpc_z-31]) cube([min(ffc_fin_len,30),2.4,36]);
-            translate([py_x-7,py_y+3,fpc_z+3]) rotate([0,0,180]) round_corner(5,7.5);
+            translate([py_x-6.5,py_y+4.1,fpc_z+3]) rotate([0,0,180]) round_corner(8,7.5);
             hull(){
               hh=7.5;
               translate([-20-ffc_fin_len,ffc_dy+1.2,fpc_z+3]) cylinder(d=2.4,h=hh);
               translate([-10,ffc_dy+1.2,fpc_z+3]) cylinder(d=2.4,h=hh);
               translate([0,py_y+2+ffc_fin_len/50,fpc_z+3]) cylinder(d=2.4,h=hh);
-              translate([4,py_y+6.5,fpc_z+3]) cylinder(d=2.4,h=hh);
+              translate([5,py_y+6.5,fpc_z+3]) cylinder(d=2.4,h=hh);
             }
           } else if (ffc_loop_type==1) {
             // FFC holder with carbon rods
@@ -2577,7 +2585,7 @@ module gantry_joint_r_cf_top(){
         // side belt path
         translate([ext-6,0,py_z-1]) cube([6,40,15]);
         // hole for FFC cable
-        #translate([-20-ffc_fin_len-eps,ffc_dy+0.8,fpc_z-29]) cube([ffc_fin_len+2*eps,0.8,32]);
+        translate([-20-ffc_fin_len-eps,ffc_dy+0.8,fpc_z-29]) cube([ffc_fin_len+2*eps,0.8,32]);
       }
       translate([px_x,px_y,px_z+13]) pulley_spacer();
       translate([py_x,py_y,py_z+13]) pulley_spacer();
@@ -2753,9 +2761,9 @@ module gantry(){
   if (!hide_ffc)
     translate([0,0,base_h+fpc_z-31/2]) {
       // carriage to loop
-      translate([pos_x+40,131+pos_y,0]) rotate([0,0,90]) fcc_cable(305,31,[11.1,-base_w+pos_x+75+40]);
+      translate([pos_x+40,131+pos_y,0]) rotate([0,0,90]) fcc_cable(235,31,[11.1,-base_w+pos_x+75+110]);
       // loop to bend
-      translate([base_w-35-40,143+pos_y,0]) rotate([0,0,90]) fcc_cable(400,31,[base_d-pos_y-143-ext,6*ext-35-2-40]);
+      translate([base_w-35-110,143+pos_y,0]) rotate([0,0,90]) fcc_cable(350,31,[base_d-pos_y-143-ext,6*ext-35-2-40]);
       // bend to frame
       color("#f0f0f0") {
         translate([base_w-6*ext+2,base_d-ext/2,0]) rotate([0,0,-90]) rotate_extrude(angle=90,convexity=2) translate([ext/2,0,0]) square([0.1,31]);
@@ -3736,6 +3744,61 @@ module relay_board(){
     color("#2020b0") cube([17.3,42.2,17]);
   }
 }
+module camera_mount(){
+  fan_angle=-16;
+  fan_spacing=20;
+  base_width=2*ext+fan_spacing+2*50;
+  color(pp_color) difference(){
+    union(){
+      // base
+      translate([-base_width/2,0,0]) {
+        cube([base_width,ext,joint_in_material]);
+        //translate([0,ext/2,0]) rotate([-90,0,-90]) vslot_groove(base_width);
+      }
+      // pillar
+      translate([-fan_spacing/2,ext/2,0]) cube([fan_spacing,ext/2,70]);
+      // fan and camera mount
+      translate([-fan_spacing/2,ext/2,38]) {
+        hull(){
+          cube([fan_spacing,ext/2,0.1]);
+          ddd=50;
+          translate([-50/2+fan_spacing/2,0,17]) cube([50,ext/2,0.1]);
+          translate([-50/2+fan_spacing/2,0,32]) cube([50,ext/2,0.1]);
+        }
+        translate([-50/2+fan_spacing/2,0,27.1]) cube([50,ext,5]);
+      }
+    }
+    // hole for mount screw
+    translate([-base_width/2+ext/2,ext/2,joint_in_material])joint_hole(0);
+    translate([base_width/2-ext/2,ext/2,joint_in_material]) joint_hole(0);
+    // holes for fans
+    translate([-25,15,29]) rotate([90+fan_angle,0,0]) {
+      translate([+fan_spacing/2+25,-25,-6]) {
+        cube([50,53,12]);
+        translate([5,45,0]) cylinder(d=m4_hole,h=20);
+      }
+      translate([-fan_spacing/2-25,-25,-6]) {
+        cube([50,53,12]);
+        translate([45,45,0]) cylinder(d=m4_hole,h=20);
+      }
+    }
+    // hole for camera
+    translate([-50/2,ext/2+10,65]) rotate([-camera_angle,0,0]) cube([50,10,13]);
+    
+  }
+  if ($preview) {
+    // camera
+    translate([-47/2,ext/2+10,65]) rotate([-camera_angle,0,0]) color([0,0,0]) cube([47,3,7.5]);
+    // fans
+    translate([0,15,29]) rotate([90+fan_angle,0,0]) {
+      translate([+fan_spacing/2+25,0,0]) fan(fan50x12);
+      translate([-fan_spacing/2-25,0,0]) fan(fan50x12);
+    }
+    // screws
+    translate([-base_width/2+ext/2,ext/2,joint_in_material]) screw(M5_cap_screw,12);
+    translate([base_width/2-ext/2,ext/2,joint_in_material]) screw(M5_cap_screw,12);
+  }
+}
 module electronics(){
   translate([0,base_d,0]){
     // PSU
@@ -3953,6 +4016,7 @@ module draw_printable_parts(){
   if (render_parts==69) mgn7support();
   if (render_parts==70) mgn7connection_front();
   if (render_parts==71) mgn7connection_back();
+  if (render_parts==72) camera_mount();
 }
 
 if ($preview) {

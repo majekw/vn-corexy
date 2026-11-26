@@ -58,7 +58,7 @@ module HGX_lite2_front(){
     for ( i=[0:1]) {
       translate(HGX_holes_right()[i]) rotate([0,-90,0]) cylinder(h=5,d=2.8);
     }
-    // front mount holes counersink
+    // front mount holes countersink
     for ( i=[0,1,4]) {
       translate(HGX_holes_front()[i]) rotate([-90,0,0]) cylinder(h=1.65,d1=6.5,d2=3.2);
     }
